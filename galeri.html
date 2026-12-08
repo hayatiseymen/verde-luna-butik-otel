@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde & Luna Butik Otel | Galeri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <a href="index.html" class="logo">Verde & Luna</a>
+        <button class="menu-toggle" id="menuBtn">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="odalar.html">Odalar</a></li>
+            <li><a href="galeri.html" class="aktif">Galeri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda & İletişim</a></li>
+            <li><a href="rezervasyon.html" class="btn-primary">Rezervasyon Yap</a></li>
+        </ul>
+    </header>
+
+    <!-- GALERİ BÖLÜMÜ -->
+    <section>
+        <div class="section-header">
+            <h2>Fotoğraf Galerisi</h2>
+            <p>Verde & Luna'nın huzurlu köşelerini yakından keşfedin.</p>
+        </div>
+
+        <!-- KATEGORİ FİLTRE BUTONLARI -->
+        <div class="galeri-filtreler" id="galeriFiltreler">
+            <button class="filtre-btn aktif" data-kategori="hepsi">Tümü (12)</button>
+            <button class="filtre-btn" data-kategori="odalar">Odalar (6)</button>
+            <button class="filtre-btn" data-kategori="havuz">Havuz (2)</button>
+            <button class="filtre-btn" data-kategori="bahce">Bahçe (2)</button>
+            <button class="filtre-btn" data-kategori="kahvalti">Kahvaltı (2)</button>
+        </div>
+
+        <!-- FOTOĞRAF IZGARASI (12 Görsel) -->
+        <div class="galeri-grid" id="galeriGrid">
+
+            <!-- ODALAR (6 Oda - odalar.html ile birebir aynı) -->
+            <div class="galeri-item" data-kategori="odalar">
+                <img src="https://images.pexels.com/photos/24877168/pexels-photo-24877168.jpeg" alt="Zeytinlik Standart Oda">
+                <span class="galeri-etiket">Zeytinlik Standart Oda</span>
+            </div>
+            <div class="galeri-item" data-kategori="odalar">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Bahçe Manzaralı Deluxe">
+                <span class="galeri-etiket">Bahçe Manzaralı Deluxe</span>
+            </div>
+            <div class="galeri-item" data-kategori="odalar">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Havuz Erişimli Teras Süit">
+                <span class="galeri-etiket">Havuz Erişimli Teras Süit</span>
+            </div>
+            <div class="galeri-item" data-kategori="odalar">
+                <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80" alt="Luna Jakuzili Loft Süit">
+                <span class="galeri-etiket">Luna Jakuzili Loft Süit</span>
+            </div>
+            <div class="galeri-item" data-kategori="odalar">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Çamlık Bağlantılı Aile Odası">
+                <span class="galeri-etiket">Çamlık Bağlantılı Aile Odası</span>
+            </div>
+            <div class="galeri-item" data-kategori="odalar">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Verde Aile & King Süit">
+                <span class="galeri-etiket">Verde Aile & King Süit</span>
+            </div>
+
+            <!-- HAVUZ (2 Görsel) -->
+            <div class="galeri-item" data-kategori="havuz">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80" alt="Açık Yüzme Havuzu">
+                <span class="galeri-etiket">Açık Yüzme Havuzu</span>
+            </div>
+            <div class="galeri-item" data-kategori="havuz">
+                <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=80" alt="Havuz Başı Dinlenme Alanı">
+                <span class="galeri-etiket">Havuz Başı Dinlenme Alanı</span>
+            </div>
+
+            <!-- BAHÇE (2 Görsel) -->
+            <div class="galeri-item" data-kategori="bahce">
+                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80" alt="Zeytinlik Yürüyüş Yolu">
+                <span class="galeri-etiket">Zeytinlik Yürüyüş Yolu</span>
+            </div>
+            <div class="galeri-item" data-kategori="bahce">
+                <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1000&q=80" alt="Huzurlu Bahçe Terası">
+                <span class="galeri-etiket">Huzurlu Bahçe Terası</span>
+            </div>
+
+            <!-- KAHVALTI (2 Görsel) -->
+            <div class="galeri-item" data-kategori="kahvalti">
+                <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1000&q=80" alt="Organik Serpme Kahvaltı">
+                <span class="galeri-etiket">Organik Serpme Kahvaltı</span>
+            </div>
+            <div class="galeri-item" data-kategori="kahvalti">
+                <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1000&q=80" alt="Bahçede Sabah Keyfi">
+                <span class="galeri-etiket">Bahçede Sabah Keyfi</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOTOĞRAF BÜYÜTME EKRANI (LIGHTBOX) -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-kapat" id="lightboxKapat">&times;</button>
+        <button class="lightbox-ok sol" id="oncekiBtn">&#10094;</button>
+        <div class="lightbox-icerik">
+            <img id="lightboxResim" src="" alt="">
+            <p id="lightboxBaslik"></p>
+        </div>
+        <button class="lightbox-ok sag" id="sonrakiBtn">&#10095;</button>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <div class="grid-3 footer-grid">
+            <div>
+                <h3>Verde & Luna</h3>
+                <p>Doğanın içinde, modern ve zarif çizgilerle tasarlanmış huzurlu kaçış noktanız.</p>
+            </div>
+            <div>
+                <h3>Hızlı Bağlantılar</h3>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="odalar.html">Odalarımız</a>
+                <a href="galeri.html">Fotoğraf Galerisi</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+                <a href="hakkimizda.html">Hakkımızda & İletişim</a>
+            </div>
+            <div>
+                <h3>İletişim</h3>
+                <p>Çamlık Mah. Doğa Sok. No: 14</p>
+                <p>Telefon: +90 (252) 123 45 67</p>
+                <p>E-posta: info@verdelunahotel.com</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Verde & Luna Butik Otel. Tüm hakları saklıdır.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde & Luna Butik Otel | Ana Sayfa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Dışarıdan CSS dosyamızı bağlıyoruz -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <a href="index.html" class="logo">Verde & Luna</a>
+        <button class="menu-toggle" id="menuBtn">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+            <li><a href="odalar.html">Odalar</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda & İletişim</a></li>
+            <li><a href="rezervasyon.html" class="btn-primary">Rezervasyon Yap</a></li>
+        </ul>
+    </header>
+
+    <!-- KARŞILAMA ALANI (HERO) -->
+    <div class="hero">
+        <h1>Konaklamanızı Keşfedin</h1>
+        <p>Doğanın kalbinde, zarafet ve huzurun buluştuğu butik bir deneyim.</p>
+    </div>
+
+    <!-- HIZLI REZERVASYON BARI -->
+    <form class="booking-bar" id="hizliRezervasyonForm">
+        <div class="input-group">
+            <label for="girisTarihi">Giriş Tarihi</label>
+            <input type="date" id="girisTarihi" required>
+        </div>
+        <div class="input-group">
+            <label for="cikisTarihi">Çıkış Tarihi</label>
+            <input type="date" id="cikisTarihi" required>
+        </div>
+        <div class="input-group">
+            <label for="misafirSayisi">Misafir</label>
+            <select id="misafirSayisi">
+                <option value="1">1 Yetişkin</option>
+                <option value="2" selected>2 Yetişkin</option>
+                <option value="3">2 Yetişkin, 1 Çocuk</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-primary">Müsaitlik Ara</button>
+    </form>
+
+    <!-- ÖNE ÇIKAN 3 ODA (SUPABASE'DEN OTOMATİK YÜKLENİR) -->
+    <section>
+        <div class="section-header">
+            <h2>Öne Çıkan Odalarımız</h2>
+            <p>Konforunuz için özenle tasarlanmış yaşam alanları.</p>
+        </div>
+        <div class="grid-3" id="oneCikanOdalar">
+            <p style="grid-column: 1 / -1; text-align: center; padding: 30px;">Öne çıkan odalar yükleniyor...</p>
+        </div>
+    </section>
+
+    <!-- OTELİN HİZMETLERİ -->
+    <section class="bg-white">
+        <div class="section-header">
+            <h2>Otel Hizmetlerimiz</h2>
+            <p>Konaklamanızı unutulmaz kılacak ayrıcalıklar.</p>
+        </div>
+        <div class="grid-4">
+            <div class="service-box">
+                <h3>Organik Kahvaltı</h3>
+                <p>Yerel üreticilerden taze ürünlerle hazırlanan serpme bahçe kahvaltısı.</p>
+            </div>
+            <div class="service-box">
+                <h3>Açık Yüzme Havuzu</h3>
+                <p>Çam ve zeytin ağaçlarıyla çevrili, gün boyu güneş alan dingin havuz alanı.</p>
+            </div>
+            <div class="service-box">
+                <h3>Ücretsiz Wi-Fi</h3>
+                <p>Tüm odalarda ve bahçe alanlarında kesintisiz yüksek hızlı internet.</p>
+            </div>
+            <div class="service-box">
+                <h3>Özel Otopark</h3>
+                <p>Misafirlerimize özel ücretsiz ve güvenli otopark alanı.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MİSAFİR YORUMLARI -->
+    <section>
+        <div class="section-header">
+            <h2>Misafir Yorumları</h2>
+            <p>Bizi tercih eden misafirlerimizin deneyimleri.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card review-card">
+                <p>"Tasarımı, sessizliği ve doğayla uyumu harikaydı. Özellikle bahçede yapılan kahvaltı unutulmazdı."</p>
+                <div class="price">— Selin K.</div>
+            </div>
+            <div class="card review-card">
+                <p>"Odalar çok temiz ve ferah. Koyu yeşil ve krem tonları otele inanılmaz bir huzur katmış."</p>
+                <div class="price">— Mert A.</div>
+            </div>
+            <div class="card review-card">
+                <p>"Şehrin gürültüsünden kaçmak için mükemmel bir butik otel. Personel çok ilgiliydi."</p>
+                <div class="price">— Zeynep & Burak</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <div class="grid-3 footer-grid">
+            <div>
+                <h3>Verde & Luna</h3>
+                <p>Doğanın içinde, modern ve zarif çizgilerle tasarlanmış huzurlu kaçış noktanız.</p>
+            </div>
+            <div>
+                <h3>Hızlı Bağlantılar</h3>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="odalar.html">Odalarımız</a>
+                <a href="galeri.html">Fotoğraf Galerisi</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+                <a href="hakkimizda.html">Hakkımızda & İletişim</a>
+            </div>
+            <div>
+                <h3>İletişim</h3>
+                <p>Çamlık Mah. Doğa Sok. No: 14</p>
+                <p>Telefon: +90 (252) 123 45 67</p>
+                <p>E-posta: info@verdelunahotel.com</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Verde & Luna Butik Otel. Tüm hakları saklıdır.</div>
+    </footer>
+
+    <!-- Supabase ve JavaScript Dosyaları -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

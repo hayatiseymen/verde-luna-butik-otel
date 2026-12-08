@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde & Luna Butik Otel | Odalarımız</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <a href="index.html" class="logo">Verde & Luna</a>
+        <button class="menu-toggle" id="menuBtn">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="odalar.html" class="aktif">Odalar</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda & İletişim</a></li>
+            <li><a href="rezervasyon.html" class="btn-primary">Rezervasyon Yap</a></li>
+        </ul>
+    </header>
+
+    <!-- SAYFA BAŞLIĞI VE ODALAR -->
+    <section>
+        <div class="section-header">
+            <h2>Odalarımız ve Süitler</h2>
+            <p>Size en uygun yaşam alanını seçin, doğanın huzurunu keşfedin.</p>
+        </div>
+
+        <!-- FİLTRELEME VE SIRALAMA BARI -->
+        <div class="filter-bar">
+            <div class="input-group">
+                <label for="turFiltre">Oda Türü</label>
+                <select id="turFiltre">
+                    <option value="hepsi">Tüm Odalar (6)</option>
+                    <option value="standart">Standart & Deluxe (2)</option>
+                    <option value="suit">Süit Odalar (2)</option>
+                    <option value="aile">Aile Odaları (2)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="fiyatSirala">Fiyata Göre Sırala</label>
+                <select id="fiyatSirala">
+                    <option value="varsayilan">Önerilen Sıralama</option>
+                    <option value="artan">Ucuzdan Pahalıya</option>
+                    <option value="azalan">Pahalıdan Ucuza</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 6 FARKLI ODA LİSTESİ (3x2 Simetrik Yapı) -->
+        <div class="rooms-catalog" id="odalarListesi">
+            <p style="grid-column: 1 / -1; text-align: center; padding: 40px;">Odalar yükleniyor...</p>
+        </div>
+    </section>
+
+    <!-- MODERN ODA İNCELEME EKRANI (MODAL) -->
+    <div class="modal-overlay" id="odaModal">
+        <div class="modal-box">
+            <button class="modal-kapat" id="modalKapat">&times;</button>
+            <img id="modalResim" src="" alt="Oda Görseli">
+            <div class="modal-icerik">
+                <h3 id="modalBaslik">Oda Adı</h3>
+                <div class="price" id="modalFiyat"></div>
+                <p class="room-meta" id="modalMeta"></p>
+                <h4>Oda Özellikleri ve Ayrıcalıklar:</h4>
+                <ul id="modalOzellikler"></ul>
+                <a href="rezervasyon.html" class="btn-primary" style="width: 100%; text-align: center;">Bu Odayı Rezerve Et</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <div class="grid-3 footer-grid">
+            <div>
+                <h3>Verde & Luna</h3>
+                <p>Doğanın içinde, modern ve zarif çizgilerle tasarlanmış huzurlu kaçış noktanız.</p>
+            </div>
+            <div>
+                <h3>Hızlı Bağlantılar</h3>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="odalar.html">Odalarımız</a>
+                <a href="galeri.html">Fotoğraf Galerisi</a>
+                <a href="hakkimizda.html">Hakkımızda & İletişim</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+            </div>
+            <div>
+                <h3>İletişim</h3>
+                <p>Çamlık Mah. Doğa Sok. No: 14</p>
+                <p>Telefon: +90 (252) 123 45 67</p>
+                <p>E-posta: info@verdelunahotel.com</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Verde & Luna Butik Otel. Tüm hakları saklıdır.</div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

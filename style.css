@@ -1,0 +1,734 @@
+/* --- 1. RENK PALETİ VE TEMEL AYARLAR --- */
+:root {
+    --krem: #F9F6F0;
+    --koyu-yesil: #1E3A2F;
+    --acik-yesil: #2C5243;
+    --beyaz: #FFFFFF;
+    --metin: #4A4A4A;
+    --kenarlik: #E2DDD5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--krem);
+    color: var(--metin);
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo { font-family: 'Playfair Display', serif; color: var(--koyu-yesil); }
+
+/* --- 2. ORTAK KULLANILAN SINIFLAR (Kodu kısaltan kısım) --- */
+section { padding: 70px 8%; }
+.bg-white { background-color: var(--beyaz); }
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-header h2 { font-size: 34px; margin-bottom: 8px; }
+
+/* Ortak Izgara (Grid) Yapıları */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; text-align: center; }
+
+/* Ortak Buton Stili */
+.btn-primary {
+    background-color: var(--koyu-yesil);
+    color: var(--beyaz) !important;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+.btn-primary:hover { background-color: var(--acik-yesil); }
+
+/* --- 3. ÜST MENÜ (NAVBAR) --- */
+header {
+    background: var(--beyaz);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--kenarlik);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo { font-size: 24px; font-weight: 700; text-decoration: none; }
+.nav-links { list-style: none; display: flex; gap: 28px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--metin); font-size: 15px; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.aktif { color: var(--koyu-yesil); }
+.menu-toggle { display: none; font-size: 26px; background: none; border: none; color: var(--koyu-yesil); cursor: pointer; }
+
+/* --- 4. KARŞILAMA ALANI VE HIZLI REZERVASYON --- */
+.hero {
+    height: 75vh;
+    background: linear-gradient(rgba(30, 58, 47, 0.45), rgba(30, 58, 47, 0.45)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--beyaz);
+    padding: 0 20px;
+}
+.hero h1 { color: var(--beyaz); font-size: 46px; margin-bottom: 12px; }
+.hero p { font-size: 18px; font-weight: 300; }
+
+.booking-bar {
+    background: var(--beyaz);
+    max-width: 950px;
+    margin: -45px auto 50px;
+    padding: 25px 30px;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    position: relative;
+}
+.input-group { flex: 1; min-width: 180px; display: flex; flex-direction: column; }
+.input-group label { font-size: 13px; font-weight: 600; color: var(--koyu-yesil); margin-bottom: 6px; }
+.input-group input, .input-group select { padding: 10px; border: 1px solid var(--kenarlik); border-radius: 4px; font-family: inherit; }
+
+/* --- 5. KARTLAR (ODALAR, HİZMETLER, YORUMLAR) --- */
+.card { background: var(--beyaz); border-radius: 6px; border: 1px solid var(--kenarlik); overflow: hidden; transition: 0.3s; }
+.room-card:hover { transform: translateY(-6px); box-shadow: 0 12px 25px rgba(0,0,0,0.06); }
+.room-card img { width: 100%; height: 220px; object-fit: cover; }
+.card-body { padding: 25px; }
+.card-body h3 { font-size: 21px; margin-bottom: 6px; }
+.card-body p { font-size: 14px; margin-bottom: 18px; }
+.price { color: var(--koyu-yesil); font-weight: 600; margin-bottom: 10px; font-size: 15px; }
+
+.service-box { padding: 30px 20px; background: var(--krem); border-radius: 6px; }
+.service-box h3 { font-size: 20px; margin-bottom: 8px; }
+.service-box p { font-size: 14px; }
+
+.review-card { padding: 30px; }
+.review-card p { font-style: italic; margin-bottom: 15px; }
+
+/* --- 6. ALT BİLGİ (FOOTER) --- */
+footer { background: var(--koyu-yesil); color: var(--beyaz); padding: 50px 8% 25px; }
+footer h3 { color: var(--krem); margin-bottom: 15px; font-size: 20px; }
+footer p, footer a { color: #D0DCD6; font-size: 14px; text-decoration: none; display: block; margin-bottom: 8px; }
+footer a:hover { color: var(--beyaz); }
+.copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; margin-top: 35px; font-size: 13px; color: #A3B8B0; }
+
+/* --- 7. MOBİL UYUMLULUK --- */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 68px; left: 0; width: 100%;
+        background: var(--beyaz);
+        padding: 25px;
+        border-bottom: 1px solid var(--kenarlik);
+    }
+    .nav-links.acik { display: flex; }
+    .hero h1 { font-size: 32px; }
+    .booking-bar { margin: 20px 5%; }
+}
+
+/* --- 8. ODALAR SAYFASI VE MODAL (İNCELEME EKRANI) STİLLERİ --- */
+/* auto-fill sayesinde tek oda kalsa bile kart uzamaz, simetrisini korur */
+.rooms-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Kartların boyunu ve buton hizasını eşitleyen yapı */
+.room-card { display: flex; flex-direction: column; }
+.room-card .card-body { display: flex; flex-direction: column; flex-grow: 1; }
+.card-buttons { display: flex; gap: 12px; margin-top: auto; padding-top: 10px; }
+
+.filter-bar {
+    background: var(--beyaz);
+    padding: 20px 25px;
+    border-radius: 6px;
+    border: 1px solid var(--kenarlik);
+    margin-bottom: 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.room-meta {
+    font-size: 13px;
+    color: var(--koyu-yesil);
+    background: var(--krem);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--koyu-yesil);
+    border: 1px solid var(--koyu-yesil);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-outline:hover { background: var(--koyu-yesil); color: var(--beyaz); }
+
+/* Modern İnceleme Ekranı (Modal) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 58, 47, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.modal-overlay.aktif { display: flex; }
+
+.modal-box {
+    background: var(--beyaz);
+    max-width: 520px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.modal-box img { width: 100%; height: 240px; object-fit: cover; }
+.modal-icerik { padding: 25px; }
+.modal-icerik h3 { font-size: 24px; margin-bottom: 5px; }
+.modal-icerik h4 { font-size: 15px; color: var(--koyu-yesil); margin: 15px 0 8px; }
+.modal-icerik ul { padding-left: 20px; margin-bottom: 22px; font-size: 14px; }
+.modal-icerik li { margin-bottom: 5px; }
+
+.modal-kapat {
+    position: absolute;
+    top: 12px; right: 15px;
+    background: var(--beyaz);
+    color: var(--koyu-yesil);
+    border: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+/* --- 9. GALERİ SAYFASI VE LIGHTBOX STİLLERİ --- */
+.galeri-filtreler {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.filtre-btn {
+    background: var(--beyaz);
+    color: var(--koyu-yesil);
+    border: 1px solid var(--kenarlik);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.filtre-btn:hover, .filtre-btn.aktif {
+    background: var(--koyu-yesil);
+    color: var(--beyaz);
+    border-color: var(--koyu-yesil);
+}
+
+.galeri-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.galeri-item {
+    position: relative;
+    height: 240px;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--kenarlik);
+}
+.galeri-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.galeri-item:hover img { transform: scale(1.06); }
+
+.galeri-etiket {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 12px 15px;
+    background: linear-gradient(transparent, rgba(30, 58, 47, 0.85));
+    color: var(--beyaz);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Lightbox (Büyütme Ekranı) */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 34, 28, 0.92);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.lightbox.aktif { display: flex; }
+
+.lightbox-icerik { text-align: center; max-width: 85%; }
+.lightbox-icerik img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 6px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+.lightbox-icerik p { color: var(--krem); margin-top: 14px; font-size: 16px; }
+
+.lightbox-kapat, .lightbox-ok {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--beyaz);
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.lightbox-kapat:hover, .lightbox-ok:hover { background: rgba(255, 255, 255, 0.25); }
+
+.lightbox-kapat { top: 20px; right: 25px; font-size: 30px; width: 44px; height: 44px; border-radius: 50%; }
+.lightbox-ok { top: 50%; transform: translateY(-50%); font-size: 26px; padding: 14px 18px; border-radius: 6px; }
+.lightbox-ok.sol { left: 25px; }
+.lightbox-ok.sag { right: 25px; }
+
+/* --- 10. REZERVASYON SAYFASI STİLLERİ --- */
+.rezervasyon-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.rez-form, .ozet-kart { padding: 32px; }
+.rez-form h3, .ozet-kart h3 { font-size: 22px; margin-bottom: 18px; }
+.rez-form .input-group { margin-bottom: 16px; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ozet-kart { position: sticky; top: 95px; }
+
+.ozet-satir {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--kenarlik);
+    font-size: 14px;
+    gap: 10px;
+}
+.ozet-satir strong { color: var(--koyu-yesil); text-align: right; }
+
+.ozet-toplam {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 10px;
+    font-size: 18px;
+}
+.ozet-toplam strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--koyu-yesil);
+}
+
+.ozet-not { font-size: 12px; color: #777; margin-top: 12px; }
+
+/* Form Hata / Başarı Mesajları */
+.mesaj-kutu {
+    display: none;
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+.mesaj-kutu.hata { background: #FDECEA; color: #A61C1C; border: 1px solid #F5C2C0; }
+.mesaj-kutu.basari { background: #E9F5EE; color: var(--koyu-yesil); border: 1px solid #B7DEC8; }
+
+@media (max-width: 850px) {
+    .rezervasyon-grid, .form-row { grid-template-columns: 1fr; }
+    .ozet-kart { position: static; }
+}
+
+/* --- 11. REZERVASYON ONAY MAKBUZU STİLLERİ --- */
+.onay-modal { padding: 35px 30px; text-align: center; max-width: 480px; }
+
+.onay-ikon {
+    width: 64px; height: 64px;
+    background: #E9F5EE;
+    color: var(--koyu-yesil);
+    border-radius: 50%;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+}
+
+.onay-alt-yazi { font-size: 14px; color: #666; margin: 8px 0 20px; }
+
+.rez-kod-kutu {
+    background: var(--krem);
+    border: 1px dashed var(--koyu-yesil);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+.rez-kod-kutu span { display: block; font-size: 12px; color: #666; }
+.rez-kod-kutu strong { font-size: 22px; color: var(--koyu-yesil); letter-spacing: 2px; }
+
+.onay-detaylar { text-align: left; margin-bottom: 25px; }
+.onay-butonlar { display: flex; gap: 12px; justify-content: center; }
+.onay-butonlar > * { flex: 1; text-align: center; }
+
+/* --- 12. HAKKIMIZDA VE İLETİŞİM SAYFASI STİLLERİ --- */
+.hikaye-grid, .iletisim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+.iletisim-grid { align-items: start; }
+
+.hikaye-gorsel img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--kenarlik);
+}
+
+.hikaye-metin h3 { font-size: 26px; margin-bottom: 16px; }
+.hikaye-metin p { margin-bottom: 15px; font-size: 15px; }
+
+.istatistikler {
+    display: flex;
+    gap: 35px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--kenarlik);
+}
+.istatistikler strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--koyu-yesil);
+}
+.istatistikler span { font-size: 13px; color: #666; }
+
+.iletisim-sol { display: flex; flex-direction: column; gap: 25px; }
+.iletisim-kart, .iletisim-form { padding: 30px; }
+.iletisim-kart h3, .iletisim-form h3 { font-size: 22px; margin-bottom: 18px; }
+
+.bilgi-satir {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--kenarlik);
+    font-size: 14px;
+    gap: 15px;
+}
+.bilgi-satir:last-child { border-bottom: none; }
+.bilgi-satir strong { color: var(--koyu-yesil); }
+.bilgi-satir span { text-align: right; }
+
+.harita-kutu { overflow: hidden; line-height: 0; }
+
+.iletisim-form .input-group { margin-bottom: 16px; }
+.iletisim-form textarea {
+    padding: 10px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+@media (max-width: 850px) {
+    .hikaye-grid, .iletisim-grid { grid-template-columns: 1fr; }
+    .istatistikler { justify-content: space-between; gap: 15px; }
+}
+
+/* --- REZERVASYON SORGULAMA --- */
+.sorgu-bolumu {
+    max-width: 720px;
+    margin: 40px auto 70px;
+    padding: 0 20px;
+}
+
+.sorgu-kutu {
+    background: var(--beyaz);
+    border: 1px solid var(--kenarlik);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+}
+
+.sorgu-kutu h2 {
+    color: var(--koyu-yesil);
+    margin-bottom: 8px;
+}
+
+.sorgu-aciklama {
+    color: var(--metin);
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+.sorgu-form {
+    display: flex;
+    gap: 12px;
+}
+
+.sorgu-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 8px;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.sorgu-form button {
+    white-space: nowrap;
+    padding: 12px 26px;
+}
+
+.sorgu-sonuc {
+    margin-top: 22px;
+    padding: 20px;
+    background: var(--krem);
+    border: 1px solid var(--kenarlik);
+    border-radius: 10px;
+}
+
+.sorgu-sonuc-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--kenarlik);
+}
+
+.sorgu-sonuc-baslik strong {
+    color: var(--koyu-yesil);
+    font-size: 17px;
+}
+
+.sorgu-durum {
+    background: #E3F2E8;
+    color: #1E5631;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.sorgu-satir {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--metin);
+}
+
+.sorgu-satir.toplam {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--kenarlik);
+    font-weight: 700;
+    color: var(--koyu-yesil);
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .sorgu-form { flex-direction: column; }
+}
+
+/* Müsaitlik & Dolu/Boş Durumu Stilleri */
+.musaitlik-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #eef5f0;
+    border: 1px solid #c8dfd0;
+    color: #1f3b2c;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.musaitlik-sayac {
+    display: inline-block;
+    margin-left: 8px;
+    background: #1f3b2c;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.banner-temizle {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.card-img-wrap {
+    position: relative;
+}
+
+.durum-rozet {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.durum-musait {
+    background: #1f6f43;
+    color: #fff;
+}
+
+.durum-dolu {
+    background: #b91c1c;
+    color: #fff;
+}
+
+.oda-dolu img {
+    filter: grayscale(40%);
+    opacity: 0.78;
+}
+
+.btn-disabled {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: #9ca3af;
+    color: #fff;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: not-allowed;
+    text-align: center;
+    text-decoration: none;
+}
+
+.musaitlik-bilgi {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+/* Rezervasyon İptal Butonu ve Onay Mesajı */
+.sorgu-aksiyon {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed #d6d3cd;
+    text-align: right;
+}
+
+.btn-iptal {
+    background: #b91c1c;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-iptal:hover {
+    background: #991b1b;
+}
+
+.btn-iptal:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.sorgu-iptal-mesaj {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Onay Kutusu (Rezervasyon Koşulları) */
+.onay-kutusu {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0 18px;
+    padding: 12px 14px;
+    background: #f8f6f2;
+    border: 1px solid #e5e0d8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #374151;
+}
+
+.onay-kutusu input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #1f3b2c;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.onay-kutusu label {
+    cursor: pointer;
+    margin: 0;
+}

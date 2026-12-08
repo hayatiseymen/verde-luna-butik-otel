@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde & Luna Butik Otel | Hakkımızda & İletişim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <a href="index.html" class="logo">Verde & Luna</a>
+        <button class="menu-toggle" id="menuBtn">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="odalar.html">Odalar</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="hakkimizda.html" class="aktif">Hakkımızda & İletişim</a></li>
+            <li><a href="rezervasyon.html" class="btn-primary">Rezervasyon Yap</a></li>
+        </ul>
+    </header>
+
+    <!-- 1. BÖLÜM: OTELİN HİKÂYESİ -->
+    <section>
+        <div class="section-header">
+            <h2>Hikâyemiz</h2>
+            <p>Doğayla uyumlu, sade ve zamansız bir konaklama anlayışı.</p>
+        </div>
+
+        <div class="hikaye-grid">
+            <div class="hikaye-gorsel">
+                <img src="https://images.unsplash.com/photo-1538445336669-f93af334f834?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Verde & Luna Bahçesi">
+            </div>
+            <div class="hikaye-metin">
+                <h3>Zeytin Ağaçlarının Gölgesinde Başlayan Bir Hayal</h3>
+                <p>Verde & Luna Butik Otel, 2018 yılında şehrin temposundan uzaklaşıp doğayla yeniden bağ kurmak isteyen misafirler için kuruldu. Doğal taş ve ahşap mimariyi modern konforla birleştirerek her odada ferah ve dingin bir atmosfer oluşturduk.</p>
+                <p>Yerel üreticilerle çalışıyor, mutfağımızda tamamen mevsimsel ve organik ürünler kullanıyoruz. Amacımız yalnızca bir konaklama değil, kendinizi evinizde hissedeceğiniz huzurlu bir mola sunmak.</p>
+
+                <div class="istatistikler">
+                    <div>
+                        <strong>2018</strong>
+                        <span>Kuruluş Yılı</span>
+                    </div>
+                    <div>
+                        <strong>6</strong>
+                        <span>Özel Tasarım Oda</span>
+                    </div>
+                    <div>
+                        <strong>%98</strong>
+                        <span>Misafir Memnuniyeti</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BÖLÜM: HİZMETLER VE OLANAKLAR -->
+    <section class="bg-white">
+        <div class="section-header">
+            <h2>Hizmetler ve Olanaklar</h2>
+            <p>Konaklamanız boyunca yararlanabileceğiniz tüm ayrıcalıklar.</p>
+        </div>
+        <div class="grid-4">
+            <div class="service-box">
+                <h3>Organik Kahvaltı</h3>
+                <p>Bahçemizden ve yerel çiftliklerden taze ürünlerle hazırlanan serpme kahvaltı.</p>
+            </div>
+            <div class="service-box">
+                <h3>Açık Yüzme Havuzu</h3>
+                <p>Zeytin ağaçlarıyla çevrili, sakin ve gün boyu güneş alan yüzme havuzu.</p>
+            </div>
+            <div class="service-box">
+                <h3>7/24 Resepsiyon</h3>
+                <p>Havalimanı transferi, bölge turları ve tüm talepleriniz için kesintisiz destek.</p>
+            </div>
+            <div class="service-box">
+                <h3>Wi-Fi & Otopark</h3>
+                <p>Otelin her noktasında yüksek hızlı internet ve ücretsiz güvenli otopark.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BÖLÜM: İLETİŞİM, FORM VE HARİTA -->
+    <section>
+        <div class="section-header">
+            <h2>İletişim ve Konum</h2>
+            <p>Sorularınız veya özel talepleriniz için bize dilediğiniz zaman ulaşabilirsiniz.</p>
+        </div>
+
+        <div class="iletisim-grid">
+            <!-- SOL TARAF: İLETİŞİM BİLGİLERİ VE HARİTA -->
+            <div class="iletisim-sol">
+                <div class="card iletisim-kart">
+                    <h3>İletişim Bilgileri</h3>
+                    <div class="bilgi-satir">
+                        <strong>Adres:</strong>
+                        <span>Çamlık Mah. Doğa Sok. No: 14, Muğla</span>
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>Telefon:</strong>
+                        <span>+90 (252) 123 45 67</span>
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>E-posta:</strong>
+                        <span>info@verdelunahotel.com</span>
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>Giriş / Çıkış:</strong>
+                        <span>Giriş 14:00 — Çıkış 12:00</span>
+                    </div>
+                </div>
+
+                <!-- Harita Alanı (API anahtarı gerektirmez) -->
+                <div class="card harita-kutu">
+                    <iframe
+                        src="https://www.google.com/maps?q=Mugla,Turkey&output=embed"
+                        width="100%"
+                        height="260"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        title="Verde & Luna Konum">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- SAĞ TARAF: İLETİŞİM FORMU -->
+            <form class="card iletisim-form" id="iletisimForm" novalidate>
+                <h3>Bize Mesaj Gönderin</h3>
+
+                <div class="input-group">
+                    <label for="iletisimAd">Ad Soyad *</label>
+                    <input type="text" id="iletisimAd" placeholder="Adınız ve soyadınız">
+                </div>
+
+                <div class="input-group">
+                    <label for="iletisimEposta">E-posta Adresi *</label>
+                    <input type="email" id="iletisimEposta" placeholder="ornek@mail.com">
+                </div>
+
+                <div class="input-group">
+                    <label for="iletisimKonu">Konu</label>
+                    <select id="iletisimKonu">
+                        <option value="Genel Bilgi">Genel Bilgi</option>
+                        <option value="Rezervasyon">Rezervasyon Hakkında</option>
+                        <option value="Özel Etkinlik">Özel Etkinlik / Grup Konaklama</option>
+                        <option value="Öneri ve Görüş">Öneri ve Görüş</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="iletisimMesaj">Mesajınız *</label>
+                    <textarea id="iletisimMesaj" rows="5" placeholder="Size nasıl yardımcı olabiliriz?"></textarea>
+                </div>
+
+                <div class="mesaj-kutu hata" id="iletisimHata"></div>
+                <div class="mesaj-kutu basari" id="iletisimBasari"></div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 13px;">Mesajı Gönder</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- KONAKLAMA BİLGİLERİ VE OTEL KURALLARI -->
+    <section class="bg-white">
+        <div class="section-header">
+            <h2>Konaklama Bilgileri & Kurallar</h2>
+            <p>Rahat ve sorunsuz bir tatil için temel otel saatlerimiz.</p>
+        </div>
+        <div class="grid-4">
+            <div class="service-box">
+                <h3>Giriş (Check-in)</h3>
+                <p>14:00 ve sonrası. Erken giriş talepleriniz için resepsiyonla iletişime geçebilirsiniz.</p>
+            </div>
+            <div class="service-box">
+                <h3>Çıkış (Check-out)</h3>
+                <p>12:00 ve öncesi. Çıkış sonrası valiz emanet hizmetimiz ücretsizdir.</p>
+            </div>
+            <div class="service-box">
+                <h3>İptal Koşulu</h3>
+                <p>Giriş tarihinden 24 saat öncesine kadar rezervasyon kodunuzla ücretsiz iptal edebilirsiniz.</p>
+            </div>
+            <div class="service-box">
+                <h3>Kahvaltı & Havuz</h3>
+                <p>Serpme kahvaltı 08:00 – 11:00, açık yüzme havuzu 08:00 – 20:00 saatleri arasındadır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <div class="grid-3 footer-grid">
+            <div>
+                <h3>Verde & Luna</h3>
+                <p>Doğanın içinde, modern ve zarif çizgilerle tasarlanmış huzurlu kaçış noktanız.</p>
+            </div>
+            <div>
+                <h3>Hızlı Bağlantılar</h3>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="odalar.html">Odalarımız</a>
+                <a href="galeri.html">Fotoğraf Galerisi</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+                <a href="hakkimizda.html">Hakkımızda & İletişim</a>
+            </div>
+            <div>
+                <h3>İletişim</h3>
+                <p>Çamlık Mah. Doğa Sok. No: 14</p>
+                <p>Telefon: +90 (252) 123 45 67</p>
+                <p>E-posta: info@verdelunahotel.com</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Verde & Luna Butik Otel. Tüm hakları saklıdır.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

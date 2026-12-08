@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde & Luna Butik Otel | Rezervasyon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <a href="index.html" class="logo">Verde & Luna</a>
+        <button class="menu-toggle" id="menuBtn">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="odalar.html">Odalar</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda & İletişim</a></li>
+            <li><a href="rezervasyon.html" class="btn-primary">Rezervasyon Yap</a></li>
+        </ul>
+    </header>
+
+    <!-- REZERVASYON BÖLÜMÜ -->
+    <section>
+        <div class="section-header">
+            <h2>Rezervasyon Oluşturun</h2>
+            <p>Tarihlerinizi ve odanızı seçin, konaklama tutarınızı anında görün.</p>
+        </div>
+
+        <div class="rezervasyon-grid">
+
+            <!-- SOL TARAF: REZERVASYON FORMU -->
+            <form class="card rez-form" id="rezervasyonForm" novalidate>
+                <h3>Konaklama Bilgileri</h3>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="rezGiris">Giriş Tarihi *</label>
+                        <input type="date" id="rezGiris">
+                    </div>
+                    <div class="input-group">
+                        <label for="rezCikis">Çıkış Tarihi *</label>
+                        <input type="date" id="rezCikis">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="yetiskin">Yetişkin Sayısı</label>
+                        <select id="yetiskin">
+                            <option value="1">1 Yetişkin</option>
+                            <option value="2" selected>2 Yetişkin</option>
+                            <option value="3">3 Yetişkin</option>
+                            <option value="4">4 Yetişkin</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="cocuk">Çocuk Sayısı</label>
+                        <select id="cocuk">
+                            <option value="0" selected>0 Çocuk</option>
+                            <option value="1">1 Çocuk</option>
+                            <option value="2">2 Çocuk</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="odaSecim">Oda Seçimi *</label>
+                    <select id="odaSecim">
+                        <option value="2800">Zeytinlik Standart Oda — 2.800 ₺ / Gece</option>
+                        <option value="3500">Bahçe Manzaralı Deluxe — 3.500 ₺ / Gece</option>
+                        <option value="4800">Havuz Erişimli Teras Süit — 4.800 ₺ / Gece</option>
+                        <option value="5400">Luna Jakuzili Loft Süit — 5.400 ₺ / Gece</option>
+                        <option value="5800">Çamlık Bağlantılı Aile Odası — 5.800 ₺ / Gece</option>
+                        <option value="6500">Verde Aile & King Süit — 6.500 ₺ / Gece</option>
+                    </select>
+                </div>
+
+                <h3 style="margin-top: 25px;">Misafir Bilgileri</h3>
+
+                <div class="input-group">
+                    <label for="adSoyad">Ad Soyad *</label>
+                    <input type="text" id="adSoyad" placeholder="Örn: Ahmet Yılmaz">
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="eposta">E-posta Adresi *</label>
+                        <input type="email" id="eposta" placeholder="ornek@mail.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="telefon">Telefon Numarası *</label>
+                        <input type="tel" id="telefon" placeholder="05XX XXX XX XX">
+                    </div>
+                </div>
+
+                <!-- Hata ve Başarı Mesaj Kutuları -->
+                <div class="mesaj-kutu hata" id="formHata"></div>
+                <div class="mesaj-kutu basari" id="formBasari"></div>
+
+                <div class="onay-kutusu">
+                        <input type="checkbox" id="kosulOnay" required>
+                        <label for="kosulOnay">
+                            Girişten <strong>24 saat öncesine kadar ücretsiz iptal</strong> koşullarını ve otel konaklama kurallarını okudum, onaylıyorum.
+                        </label>
+                </div>        
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Rezervasyonu Tamamla</button>
+            </form>
+
+            <!-- SAĞ TARAF: CANLI FİYAT ÖZETİ -->
+            <div class="card ozet-kart">
+                <h3>Rezervasyon Özeti</h3>
+                <div class="ozet-satir">
+                    <span>Seçilen Oda</span>
+                    <strong id="ozetOda">Zeytinlik Standart Oda</strong>
+                </div>
+                <div class="ozet-satir">
+                    <span>Misafirler</span>
+                    <strong id="ozetMisafir">2 Yetişkin</strong>
+                </div>
+                <div class="ozet-satir">
+                    <span>Gece Sayısı</span>
+                    <strong id="ozetGece">Tarih seçiniz</strong>
+                </div>
+                <div class="ozet-satir">
+                    <span>Gecelik Fiyat</span>
+                    <strong id="ozetGecelik">2.800 ₺</strong>
+                </div>
+                <div class="ozet-toplam">
+                    <span>Tahmini Toplam</span>
+                    <strong id="ozetToplam">0 ₺</strong>
+                </div>
+                <p class="ozet-not">* Organik serpme kahvaltı, Wi-Fi ve otopark konaklama fiyatına dahildir.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REZERVASYON ONAY MAKBUZU (MODAL) -->
+    <div class="modal-overlay" id="rezModal">
+        <div class="modal-box onay-modal">
+            <button class="modal-kapat" id="rezModalKapat">&times;</button>
+            <div class="onay-ikon">✓</div>
+            <h3>Rezervasyonunuz Onaylandı!</h3>
+            <p class="onay-alt-yazi">
+                Onay detayları <strong id="onayEposta"></strong> adresine gönderildi.
+            </p>
+
+            <div class="rez-kod-kutu">
+                <span>Rezervasyon Kodu</span>
+                <strong id="onayKod">VL-00000</strong>
+            </div>
+
+            <div class="onay-detaylar">
+                <div class="ozet-satir"><span>Misafir</span><strong id="onayMisafir"></strong></div>
+                <div class="ozet-satir"><span>Oda</span><strong id="onayOda"></strong></div>
+                <div class="ozet-satir"><span>Tarihler</span><strong id="onayTarih"></strong></div>
+                <div class="ozet-satir"><span>Toplam Tutar</span><strong id="onayTutar"></strong></div>
+            </div>
+
+            <div class="onay-butonlar">
+                <button class="btn-outline" onclick="window.print()">Fişi Yazdır</button>
+                <a href="index.html" class="btn-primary">Ana Sayfaya Dön</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rezervasyon Sorgulama Bölümü -->
+    <section class="sorgu-bolumu">
+        <div class="sorgu-kutu">
+            <h2>Rezervasyonumu Sorgula</h2>
+            <p class="sorgu-aciklama">Rezervasyon kodunuzu girerek konaklama detaylarınızı anında görüntüleyebilirsiniz.</p>
+
+            <form id="sorguForm" class="sorgu-form">
+                <input type="text" id="sorguKod" placeholder="Örn: VL-51183" required>
+                <button type="submit" class="btn-primary">Sorgula</button>
+            </form>
+
+            <div id="sorguHata" class="mesaj-kutu hata" style="display: none;"></div>
+            <div id="sorguSonuc" class="sorgu-sonuc" style="display: none;"></div>
+        </div>
+    </section>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer>
+        <div class="grid-3 footer-grid">
+            <div>
+                <h3>Verde & Luna</h3>
+                <p>Doğanın içinde, modern ve zarif çizgilerle tasarlanmış huzurlu kaçış noktanız.</p>
+            </div>
+            <div>
+                <h3>Hızlı Bağlantılar</h3>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="odalar.html">Odalarımız</a>
+                <a href="galeri.html">Fotoğraf Galerisi</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+                <a href="hakkimizda.html">Hakkımızda & İletişim</a>
+            </div>
+            <div>
+                <h3>İletişim</h3>
+                <p>Çamlık Mah. Doğa Sok. No: 14</p>
+                <p>Telefon: +90 (252) 123 45 67</p>
+                <p>E-posta: info@verdelunahotel.com</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Verde & Luna Butik Otel. Tüm hakları saklıdır.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
