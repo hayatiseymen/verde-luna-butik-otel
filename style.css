@@ -732,3 +732,34 @@ footer a:hover { color: var(--beyaz); }
     cursor: pointer;
     margin: 0;
 }
+
+/* Kapasite Yetersiz Rozeti ve Kod Kopyala Butonu */
+.durum-kapasite {
+    background: #b45309;
+    color: #fff;
+}
+
+.btn-kopyala {
+    margin-left: 10px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid #1f3b2c;
+    background: #fff;
+    color: #1f3b2c;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+}
+
+.btn-kopyala:hover {
+    background: #1f3b2c;
+    color: #fff;
+}
+
+.btn-kopyala.kopyalandi {
+    background: #1f6f43;
+    border-color: #1f6f43;
+    color: #fff;
+}

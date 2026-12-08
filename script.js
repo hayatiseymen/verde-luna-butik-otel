@@ -42,6 +42,25 @@ function enAzBirGeceAyarla(girisEl, cikisEl) {
     });
 }
 
+// Yardımcı: meta bilgisinden ("2 Kişilik", "4-5 Kişilik" vb.) maksimum kişi sayısını çıkar
+function kapasiteCoz(metaMetni) {
+    if (!metaMetni) return 10;
+    const eslesme = metaMetni.match(/(\d+)(?:\s*-\s*(\d+))?\s*Kişilik/i);
+    if (!eslesme) return 10;
+    return eslesme[2] ? Number(eslesme[2]) : Number(eslesme[1]);
+}
+
+// Yardımcı: Ana sayfadaki misafir seçim kutusundan toplam kişi sayısını oku
+function misafirSayisiCoz(selectEl) {
+    if (!selectEl) return 0;
+    const seciliMetin = selectEl.options[selectEl.selectedIndex]?.textContent || '';
+    const sayilar = seciliMetin.match(/\d+/g);
+    if (sayilar && sayilar.length > 0) {
+        return sayilar.reduce((toplam, s) => toplam + Number(s), 0);
+    }
+    return parseInt(selectEl.value, 10) || 0;
+}
+
 // Yardımcı: Tarih aralığı çakışan dolu oda adlarını Supabase'den getir
 async function doluOdalariGetir(giris, cikis) {
     if (!db || !giris || !cikis) return [];
@@ -73,17 +92,19 @@ if (menuBtn) {
     });
 }
 
-// 2. Hızlı Rezervasyon Tarih ve Gerçek Müsaitlik Kontrolü (Ana Sayfa)
+// 2. Hızlı Rezervasyon Tarih, Kapasite ve Gerçek Müsaitlik Kontrolü (Ana Sayfa)
 const form = document.getElementById('hizliRezervasyonForm');
 if (form) {
     const girisInput = document.getElementById('girisTarihi');
     const cikisInput = document.getElementById('cikisTarihi');
+    const misafirSelect = form.querySelector('select');
     enAzBirGeceAyarla(girisInput, cikisInput);
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const giris = girisInput.value;
         const cikis = cikisInput.value;
+        const misafirSayisi = misafirSayisiCoz(misafirSelect);
 
         if (!giris || !cikis || cikis <= giris) {
             alert('Hata: En az 1 gece konaklama yapılmalıdır. Çıkış tarihi giriş tarihinden en az 1 gün sonra olmalıdır!');
@@ -96,28 +117,37 @@ if (form) {
             araBtn.textContent = 'Kontrol Ediliyor...';
         }
 
-        const doluOdalar = await doluOdalariGetir(giris, cikis);
-        const { count: toplamOda } = db
-            ? await db.from('odalar').select('*', { count: 'exact', head: true })
-            : { count: 6 };
+        const [{ data: tumOdalar }, doluOdalar] = await Promise.all([
+            db ? db.from('odalar').select('ad, meta') : Promise.resolve({ data: [] }),
+            doluOdalariGetir(giris, cikis)
+        ]);
 
         if (araBtn) {
             araBtn.disabled = false;
             araBtn.textContent = 'Müsaitlik Ara';
         }
 
-        const musaitSayisi = (toplamOda || 6) - doluOdalar.length;
+        const odalar = tumOdalar || [];
+        if (odalar.length > 0) {
+            const bosOdalar = odalar.filter(o => !doluOdalar.includes(o.ad));
+            const uygunOdalar = bosOdalar.filter(o => misafirSayisi <= 0 || kapasiteCoz(o.meta) >= misafirSayisi);
 
-        if (musaitSayisi <= 0) {
-            alert(`${tarihFormatla(giris)} - ${tarihFormatla(cikis)} tarihleri arasında tüm odalarımız doludur. Lütfen farklı tarihler deneyiniz.`);
-            return;
+            if (bosOdalar.length === 0) {
+                alert(`${tarihFormatla(giris)} - ${tarihFormatla(cikis)} tarihleri arasında tüm odalarımız doludur. Lütfen farklı tarihler deneyiniz.`);
+                return;
+            }
+            if (uygunOdalar.length === 0) {
+                alert(`${tarihFormatla(giris)} - ${tarihFormatla(cikis)} tarihleri arasında ${misafirSayisi} misafir kapasitesine uygun müsait odamız bulunmamaktadır. Lütfen farklı tarih veya misafir sayısı deneyiniz.`);
+                return;
+            }
         }
 
-        window.location.href = `odalar.html?giris=${encodeURIComponent(giris)}&cikis=${encodeURIComponent(cikis)}`;
+        const misafirParam = misafirSayisi > 0 ? `&misafir=${encodeURIComponent(misafirSayisi)}` : '';
+        window.location.href = `odalar.html?giris=${encodeURIComponent(giris)}&cikis=${encodeURIComponent(cikis)}${misafirParam}`;
     });
 }
 
-// 3 & 4. Odalar Sayfası: Veritabanından Odaları Çekme, Müsaitlik, Filtreleme ve Modal
+// 3 & 4. Odalar Sayfası: Veritabanından Odaları Çekme, Müsaitlik, Kapasite, Filtreleme ve Modal
 const turFiltre = document.getElementById('turFiltre');
 const fiyatSirala = document.getElementById('fiyatSirala');
 const odalarListesi = document.getElementById('odalarListesi');
@@ -127,26 +157,54 @@ if (odalarListesi && db) {
     const urlParams = new URLSearchParams(window.location.search);
     const seciliGiris = urlParams.get('giris');
     const seciliCikis = urlParams.get('cikis');
+    const seciliMisafir = Number(urlParams.get('misafir')) || 0;
     const tarihFiltreliMi = Boolean(seciliGiris && seciliCikis && seciliCikis > seciliGiris);
+    const aramaAktifMi = tarihFiltreliMi || seciliMisafir > 0;
 
     let tumOdalar = [];
     let doluOdalar = [];
 
+    function odaDurumuGetir(oda) {
+        const maxKisi = kapasiteCoz(oda.meta);
+        const doluMu = tarihFiltreliMi && doluOdalar.includes(oda.ad);
+        const kapasiteYetersizMi = !doluMu && seciliMisafir > 0 && maxKisi < seciliMisafir;
+        return { maxKisi, doluMu, kapasiteYetersizMi };
+    }
+
+    function ekParamOlustur() {
+        let param = '';
+        if (tarihFiltreliMi) {
+            param += `&giris=${encodeURIComponent(seciliGiris)}&cikis=${encodeURIComponent(seciliCikis)}`;
+        }
+        if (seciliMisafir > 0) {
+            param += `&misafir=${encodeURIComponent(seciliMisafir)}`;
+        }
+        return param;
+    }
+
     function musaitlikBannerGoster() {
-        if (!tarihFiltreliMi) return;
+        if (!aramaAktifMi) return;
         const eskiBanner = document.getElementById('musaitlikBanner');
         if (eskiBanner) eskiBanner.remove();
 
-        const musaitSayisi = tumOdalar.filter(o => !doluOdalar.includes(o.ad)).length;
+        const uygunSayisi = tumOdalar.filter(o => {
+            const { doluMu, kapasiteYetersizMi } = odaDurumuGetir(o);
+            return !doluMu && !kapasiteYetersizMi;
+        }).length;
+
+        const bilgiParcalari = [];
+        if (tarihFiltreliMi) bilgiParcalari.push(`<strong>${tarihFormatla(seciliGiris)} – ${tarihFormatla(seciliCikis)}</strong>`);
+        if (seciliMisafir > 0) bilgiParcalari.push(`<strong>${seciliMisafir} Misafir</strong>`);
+
         const banner = document.createElement('div');
         banner.id = 'musaitlikBanner';
         banner.className = 'musaitlik-banner';
         banner.innerHTML = `
             <div>
-                <strong>${tarihFormatla(seciliGiris)} – ${tarihFormatla(seciliCikis)}</strong> tarihleri için müsaitlik durumu:
-                <span class="musaitlik-sayac">${musaitSayisi} / ${tumOdalar.length} Oda Müsait</span>
+                ${bilgiParcalari.join(' · ')} için müsaitlik durumu:
+                <span class="musaitlik-sayac">${uygunSayisi} / ${tumOdalar.length} Oda Uygun</span>
             </div>
-            <a href="odalar.html" class="btn-outline banner-temizle">Tarih Filtresini Temizle</a>
+            <a href="odalar.html" class="btn-outline banner-temizle">Arama Filtresini Temizle</a>
         `;
         odalarListesi.parentNode.insertBefore(banner, odalarListesi);
     }
@@ -165,22 +223,30 @@ if (odalarListesi && db) {
             return;
         }
 
-        const tarihParam = tarihFiltreliMi
-            ? `&giris=${encodeURIComponent(seciliGiris)}&cikis=${encodeURIComponent(seciliCikis)}`
-            : '';
+        const ekParam = ekParamOlustur();
 
         odalarListesi.innerHTML = liste.map(oda => {
-            const doluMu = tarihFiltreliMi && doluOdalar.includes(oda.ad);
-            const rozetHtml = tarihFiltreliMi
-                ? `<span class="durum-rozet ${doluMu ? 'durum-dolu' : 'durum-musait'}">${doluMu ? 'Bu Tarihlerde Dolu' : 'Müsait'}</span>`
-                : '';
+            const { maxKisi, doluMu, kapasiteYetersizMi } = odaDurumuGetir(oda);
+            const kapaliMi = doluMu || kapasiteYetersizMi;
 
-            const rezButonHtml = doluMu
-                ? `<button class="btn-disabled" disabled>Dolu</button>`
-                : `<a href="rezervasyon.html?oda=${oda.fiyat}${tarihParam}" class="btn-primary">Rezervasyon Yap</a>`;
+            let rozetHtml = '';
+            if (doluMu) {
+                rozetHtml = '<span class="durum-rozet durum-dolu">Bu Tarihlerde Dolu</span>';
+            } else if (kapasiteYetersizMi) {
+                rozetHtml = `<span class="durum-rozet durum-kapasite">Maks. ${maxKisi} Kişilik</span>`;
+            } else if (aramaAktifMi) {
+                rozetHtml = '<span class="durum-rozet durum-musait">Müsait</span>';
+            }
+
+            let rezButonHtml = `<a href="rezervasyon.html?oda=${oda.fiyat}${ekParam}" class="btn-primary">Rezervasyon Yap</a>`;
+            if (doluMu) {
+                rezButonHtml = '<button class="btn-disabled" disabled>Dolu</button>';
+            } else if (kapasiteYetersizMi) {
+                rezButonHtml = '<button class="btn-disabled" disabled>Kapasite Yetersiz</button>';
+            }
 
             return `
-                <div class="card room-card ${doluMu ? 'oda-dolu' : ''}" data-id="${oda.id}">
+                <div class="card room-card ${kapaliMi ? 'oda-dolu' : ''}" data-id="${oda.id}">
                     <div class="card-img-wrap">
                         <img src="${oda.gorsel_url}" alt="${oda.ad}" loading="lazy">
                         ${rozetHtml}
@@ -244,20 +310,22 @@ if (odalarListesi && db) {
                 .join('');
 
             const modalBtn = odaModal.querySelector('a.btn-primary, a.btn-disabled');
-            const doluMu = tarihFiltreliMi && doluOdalar.includes(oda.ad);
-            const tarihParam = tarihFiltreliMi
-                ? `&giris=${encodeURIComponent(seciliGiris)}&cikis=${encodeURIComponent(seciliCikis)}`
-                : '';
+            const { maxKisi, doluMu, kapasiteYetersizMi } = odaDurumuGetir(oda);
+            const ekParam = ekParamOlustur();
 
             if (modalBtn) {
                 if (doluMu) {
                     modalBtn.className = 'btn-disabled';
                     modalBtn.textContent = 'Bu Tarihlerde Dolu';
                     modalBtn.removeAttribute('href');
+                } else if (kapasiteYetersizMi) {
+                    modalBtn.className = 'btn-disabled';
+                    modalBtn.textContent = `Maks. ${maxKisi} Kişilik (Kapasite Yetersiz)`;
+                    modalBtn.removeAttribute('href');
                 } else {
                     modalBtn.className = 'btn-primary';
                     modalBtn.textContent = 'Bu Odayı Rezerve Et';
-                    modalBtn.href = `rezervasyon.html?oda=${oda.fiyat}${tarihParam}`;
+                    modalBtn.href = `rezervasyon.html?oda=${oda.fiyat}${ekParam}`;
                 }
             }
 
@@ -329,7 +397,7 @@ if (galeriGrid && lightbox) {
     });
 }
 
-// 6. Rezervasyon Sayfası: Dinamik Oda Listesi, Kapasite, Müsaitlik Kontrolü ve Supabase Kayıt
+// 6. Rezervasyon Sayfası: Dinamik Oda Listesi, Kapasite, Müsaitlik, Kopyala ve Supabase Kayıt
 const rezForm = document.getElementById('rezervasyonForm');
 
 if (rezForm) {
@@ -353,15 +421,41 @@ if (rezForm) {
     musaitBilgi.style.display = 'none';
     hataKutusu.parentNode.insertBefore(musaitBilgi, hataKutusu);
 
-    let secilenOdaDoluMu = false;
+    // Onay penceresindeki rezervasyon kodunun yanına "Kopyala" butonu ekle
+    const onayKodEl = document.getElementById('onayKod');
+    if (onayKodEl && !document.getElementById('koduKopyalaBtn')) {
+        const kopyalaBtn = document.createElement('button');
+        kopyalaBtn.type = 'button';
+        kopyalaBtn.id = 'koduKopyalaBtn';
+        kopyalaBtn.className = 'btn-kopyala';
+        kopyalaBtn.textContent = 'Kopyala';
+        onayKodEl.insertAdjacentElement('afterend', kopyalaBtn);
 
-    // meta bilgisinden ("2 Kişilik", "4-5 Kişilik" vb.) maksimum kişi sayısını çıkar
-    function kapasiteCoz(metaMetni) {
-        if (!metaMetni) return 10;
-        const eslesme = metaMetni.match(/(\d+)(?:\s*-\s*(\d+))?\s*Kişilik/i);
-        if (!eslesme) return 10;
-        return eslesme[2] ? Number(eslesme[2]) : Number(eslesme[1]);
+        kopyalaBtn.addEventListener('click', async () => {
+            const kodMetni = onayKodEl.textContent.trim();
+            if (!kodMetni) return;
+
+            try {
+                await navigator.clipboard.writeText(kodMetni);
+            } catch {
+                const gecici = document.createElement('textarea');
+                gecici.value = kodMetni;
+                document.body.appendChild(gecici);
+                gecici.select();
+                document.execCommand('copy');
+                gecici.remove();
+            }
+
+            kopyalaBtn.textContent = 'Kopyalandı ✓';
+            kopyalaBtn.classList.add('kopyalandi');
+            setTimeout(() => {
+                kopyalaBtn.textContent = 'Kopyala';
+                kopyalaBtn.classList.remove('kopyalandi');
+            }, 2000);
+        });
     }
+
+    let secilenOdaDoluMu = false;
 
     function ozetiHesapla() {
         if (!odaEl.options.length) return null;
@@ -408,7 +502,6 @@ if (rezForm) {
 
         if (!hesap) return;
 
-        // 1. Önce kişi kapasitesi kontrolü
         if (hesap.toplamMisafir > hesap.maxKapasite) {
             hataKutusu.textContent = `"${hesap.odaAdi}" en fazla ${hesap.maxKapasite} kişiliktir. ${hesap.toplamMisafir} misafir için daha geniş bir oda (ör. Aile Odası veya King Süit) seçiniz.`;
             hataKutusu.style.display = 'block';
@@ -417,7 +510,6 @@ if (rezForm) {
             return;
         }
 
-        // 2. Tarih seçiliyse veritabanından çakışma kontrolü
         if (hesap.geceSayisi < 1 || !db) return;
 
         const doluOdalar = await doluOdalariGetir(girisEl.value, cikisEl.value);
@@ -454,6 +546,7 @@ if (rezForm) {
         const secilenOda = params.get('oda');
         const paramGiris = params.get('giris');
         const paramCikis = params.get('cikis');
+        const paramMisafir = Number(params.get('misafir')) || 0;
 
         if (secilenOda) odaEl.value = secilenOda;
         if (paramGiris) {
@@ -461,6 +554,23 @@ if (rezForm) {
             cikisEl.min = ertesiGunGetir(paramGiris);
         }
         if (paramCikis) cikisEl.value = paramCikis;
+
+        if (paramMisafir > 0) {
+            const yetiskinDegerler = Array.from(yetiskinEl.options).map(o => Number(o.value));
+            const maxYetiskin = Math.max(...yetiskinDegerler);
+
+            if (yetiskinDegerler.includes(paramMisafir)) {
+                yetiskinEl.value = String(paramMisafir);
+                cocukEl.value = '0';
+            } else if (paramMisafir > maxYetiskin) {
+                yetiskinEl.value = String(maxYetiskin);
+                const kalan = paramMisafir - maxYetiskin;
+                const cocukDegerler = Array.from(cocukEl.options).map(o => Number(o.value));
+                if (cocukDegerler.includes(kalan)) {
+                    cocukEl.value = String(kalan);
+                }
+            }
+        }
 
         await anlikMusaitlikKontrolEt();
     }
